@@ -15,8 +15,7 @@ func InitRouter(wsHandler *ws.Handler) {
 	r.Use(cors.New(cors.Config{
 		AllowOrigins:     []string{"http://localhost:3000"},
 		AllowMethods:     []string{"GET", "POST"},
-		AllowHeaders:     []string{"Content-Type"},
-		ExposeHeaders:    []string{"Content-Length"},
+		AllowHeaders:     []string{"Authorization", "Content-Type"},
 		AllowCredentials: true,
 		AllowOriginFunc: func(origin string) bool {
 			return origin == "http://localhost:3000"
@@ -28,8 +27,9 @@ func InitRouter(wsHandler *ws.Handler) {
 	r.GET("/ws/joinRoom/:roomId", wsHandler.JoinRoom)
 	r.GET("/ws/rooms", wsHandler.GetUserRooms)
 	r.GET("/ws/getClients/:roomId", wsHandler.GetClients)
+	r.GET("/ws/messages/:roomId", wsHandler.GetMessages)
 
-	r.POST("/test/auth", wsHandler.TestAuthService)
+	r.POST("/ws/getcurrentID", wsHandler.TestAuthService)
 	r.GET("/test/user", wsHandler.TestGetUser)
 
 }

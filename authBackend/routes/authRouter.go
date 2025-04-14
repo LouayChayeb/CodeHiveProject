@@ -11,6 +11,7 @@ import (
 func AuthRoutes(incomingRoutes *gin.Engine) {
 	incomingRoutes.POST("users/signup", controller.Signup())
 	incomingRoutes.POST("users/login", controller.Login())
+	incomingRoutes.GET("/users/getAllTutors", controller.GetAllTutors())
 	incomingRoutes.POST("users/validate-token", func(c *gin.Context) {
 
 		token := c.GetHeader("Authorization")

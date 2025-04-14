@@ -4,17 +4,20 @@ import (
 	"chat_with_tutor_back/database"
 	"chat_with_tutor_back/utils"
 	"fmt"
-	"github.com/gin-gonic/gin"
-	"github.com/gorilla/websocket"
 	"log"
 	"net/http"
 	"strings"
+
+	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 )
 
+// Handler represents a WebSocket handler that manages WebSocket connections and room operations
 type Handler struct {
 	hub *Hub
 }
 
+// NewHandler creates and returns a new WebSocket handler with the specified hub
 func NewHandler(h *Hub) *Handler {
 	return &Handler{
 		hub: h,
@@ -29,6 +32,8 @@ var upgrader = websocket.Upgrader{
 	},
 }
 
+// TestAuthService tests the authentication service by validating a token from the Authorization header
+// It returns the user ID and user type if the token is valid, or an error if validation fails
 func (h *Handler) TestAuthService(c *gin.Context) {
 	// Get token from header
 	token := c.GetHeader("Authorization")
@@ -48,10 +53,14 @@ func (h *Handler) TestAuthService(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"message": "Auth service response successful",
-		"claims":  claims,
+		"message":  "Auth service response successful",
+		"userID":   claims.UserType,
+		"usertype": claims.Uid,
 	})
 }
+
+// TestGetUser retrieves user details from the authentication service using first name and last name
+// It requires a valid Authorization token in the header
 func (h *Handler) TestGetUser(c *gin.Context) {
 	token := c.GetHeader("Authorization")
 	if token == "" {
@@ -77,6 +86,9 @@ func (h *Handler) TestGetUser(c *gin.Context) {
 	})
 }
 
+// CreateRoom creates a new chat room between the current user and a target user
+// It validates the user's token, checks for target user existence, and creates a unique room ID
+// The room is stored both in memory and in the database
 func (h *Handler) CreateRoom(c *gin.Context) {
 
 	token := c.GetHeader("Authorization")
@@ -141,6 +153,8 @@ func (h *Handler) CreateRoom(c *gin.Context) {
 
 }
 
+// JoinRoom handles WebSocket connection upgrade and room joining
+// It validates the user's token, fetches previous messages, and sets up the client for real-time communication
 func (h *Handler) JoinRoom(c *gin.Context) {
 	conn, err := upgrader.Upgrade(c.Writer, c.Request, nil)
 	if err != nil {
@@ -163,6 +177,15 @@ func (h *Handler) JoinRoom(c *gin.Context) {
 	}
 
 	roomID := c.Param("roomId")
+	// Fetch previous messages
+	messageRepo := database.NewMessageRepository()
+	messages, err := messageRepo.GetMessagesByRoomID(roomID)
+	if err != nil {
+		log.Println("Failed to fetch messages:", err)
+	}
+
+	// Send old messages to the new user
+	conn.WriteJSON(messages)
 
 	if _, ok := h.hub.Rooms[roomID]; !ok {
 		roomRepo := database.NewRoomRepository()
@@ -203,6 +226,8 @@ func (h *Handler) JoinRoom(c *gin.Context) {
 	go client.readMessage(h.hub)
 }
 
+// generateRoomID creates a unique room ID by combining two user IDs in a consistent order
+// It ensures the same room ID is generated regardless of the order of user IDs
 func generateRoomID(userID1, userID2 string) string {
 
 	if userID1 > userID2 {
@@ -211,6 +236,8 @@ func generateRoomID(userID1, userID2 string) string {
 	return userID1 + "_" + userID2
 }
 
+// GetUserRooms retrieves all chat rooms associated with the current user
+// It requires a valid Authorization token and returns a list of rooms
 func (h *Handler) GetUserRooms(c *gin.Context) {
 
 	token := c.GetHeader("Authorization")
@@ -241,11 +268,14 @@ func (h *Handler) GetUserRooms(c *gin.Context) {
 	c.JSON(http.StatusOK, rooms)
 }
 
+// ClientRes represents a simplified client response structure containing ID and username
 type ClientRes struct {
 	ID       string `json:"id"`
 	Username string `json:"username"`
 }
 
+// GetClients retrieves all connected clients in a specific room
+// It returns a list of clients with their IDs and usernames
 func (h *Handler) GetClients(c *gin.Context) {
 	roomId := c.Param("roomId")
 
@@ -265,4 +295,23 @@ func (h *Handler) GetClients(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, clients)
+}
+
+// GetMessages fetches all messages for a specific room from the database
+// It requires a valid room ID and returns a list of messages
+func (h *Handler) GetMessages(c *gin.Context) {
+	roomID := c.Param("roomId")
+	if roomID == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Room ID is required"})
+		return
+	}
+
+	messageRepo := database.NewMessageRepository()
+	messages, err := messageRepo.GetMessagesByRoomID(roomID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch messages"})
+		return
+	}
+
+	c.JSON(http.StatusOK, messages)
 }

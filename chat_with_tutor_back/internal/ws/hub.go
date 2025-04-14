@@ -51,10 +51,12 @@ func (h *Hub) Run() {
 			}
 
 		case m := <-h.Broadcast:
-			if _, ok := h.Rooms[m.RoomID]; ok {
-
-				for _, cl := range h.Rooms[m.RoomID].Clients {
-					cl.Message <- m
+			if room, ok := h.Rooms[m.RoomID]; ok {
+				for _, cl := range room.Clients {
+					// Ensure sender does not receive their own message
+					if cl.ID != m.SenderID {
+						cl.Message <- m
+					}
 				}
 			}
 		}

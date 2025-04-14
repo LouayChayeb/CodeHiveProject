@@ -1,8 +1,10 @@
 package ws
 
 import (
+	"chat_with_tutor_back/models"
 	"log"
 
+	"chat_with_tutor_back/database"
 	"github.com/gorilla/websocket"
 )
 
@@ -18,6 +20,7 @@ type Message struct {
 	Content  string `json:"content"`
 	RoomID   string `json:"roomId"`
 	Username string `json:"username"`
+	SenderID string `json:"senderId"`
 }
 
 func (c *Client) writeMessage() {
@@ -40,7 +43,7 @@ func (c *Client) readMessage(hub *Hub) {
 		hub.Unregister <- c
 		c.Conn.Close()
 	}()
-
+	messageRepo := database.NewMessageRepository()
 	for {
 		_, m, err := c.Conn.ReadMessage()
 		if err != nil {
@@ -50,10 +53,22 @@ func (c *Client) readMessage(hub *Hub) {
 			break
 		}
 
+		// Construct the message with sender ID
 		msg := &Message{
 			Content:  string(m),
 			RoomID:   c.RoomID,
 			Username: c.Username,
+			SenderID: c.ID,
+		}
+		// Save message to MongoDB
+		err = messageRepo.SaveMessage(models.Message{
+			Content:  msg.Content,
+			RoomID:   msg.RoomID,
+			Username: msg.Username,
+			SenderID: msg.SenderID,
+		})
+		if err != nil {
+			log.Println("Failed to save message:", err)
 		}
 
 		hub.Broadcast <- msg

@@ -184,7 +184,6 @@ func Login() gin.HandlerFunc {
 func GetUsers() gin.HandlerFunc {
 	return func(c *gin.Context) {
 
-
 		var ctx, cancel = context.WithTimeout(context.Background(), 100*time.Second)
 		defer cancel()
 
@@ -230,7 +229,6 @@ func GetUsers() gin.HandlerFunc {
 func GetUser() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		userId := c.Param("user_id")
-
 
 		var ctx, cancel = context.WithTimeout(context.Background(), 100*time.Second)
 		defer cancel()
@@ -311,9 +309,6 @@ func UpgradeUserToTutor() gin.HandlerFunc {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "User is already a tutor"})
 			return
 		}
-
-
-		err := userCollection.FindOne(ctx, bson.M{"firstname": firstName, "lastname": lastName}).Decode(&user)
 
 		// Update user to TUTOR and set skills
 		update := bson.M{

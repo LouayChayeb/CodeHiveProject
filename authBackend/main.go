@@ -2,6 +2,7 @@ package main
 
 import (
 	routes "authBackend/routes"
+	"github.com/hudl/fargo"
 	"log"
 	"os"
 	"time"
@@ -18,6 +19,8 @@ func init() {
 }
 
 func main() {
+
+	log.Println("Successfully registered with Eureka")
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "9000"
@@ -27,7 +30,22 @@ func main() {
 	if secret == "" {
 		log.Fatal("Error: SECRET_KEY is not set. Exiting application.")
 	}
+	conn := fargo.NewConn("http://localhost:8761/eureka")
 
+	instance := fargo.Instance{
+		HostName:       "localhost",
+		App:            "auth-ms",
+		IPAddr:         "127.0.0.1",
+		Port:           9000,
+		VipAddress:     "auth-ms",
+		DataCenterInfo: fargo.DataCenterInfo{Name: fargo.MyOwn},
+		Status:         fargo.UP,
+	}
+
+	err := conn.RegisterInstance(&instance)
+	if err != nil {
+		log.Fatal("Failed to register:", err)
+	}
 	router := gin.New()
 	router.Use(gin.Logger())
 

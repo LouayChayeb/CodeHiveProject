@@ -11,5 +11,6 @@ func UserRoutes(incomingRoute *gin.Engine) {
 	incomingRoute.GET("/users", controller.GetUsers())
 	incomingRoute.GET("/users/:user_id", controller.GetUser())
 	incomingRoute.GET("/username", controller.GetUserDetailByName())
+	//incomingRoute.GET("/users/getAllTutors", controller.GetAllTutors())
 
 }
