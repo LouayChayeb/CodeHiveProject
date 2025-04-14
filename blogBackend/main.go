@@ -1,6 +1,8 @@
 package main
 
 import (
+	"github.com/hudl/fargo"
+
 	"blogBackend/database"
 	"blogBackend/router"
 	"github.com/gofiber/fiber/v2"
@@ -14,6 +16,22 @@ import (
 //go run dev
 
 func main() {
+	conn := fargo.NewConn("http://localhost:8761/eureka")
+
+	instance := fargo.Instance{
+		HostName:       "blog-microservice",
+		App:            "blog-ms",
+		IPAddr:         "127.0.0.1",
+		Port:           8000,
+		VipAddress:     "blog-microservice",
+		DataCenterInfo: fargo.DataCenterInfo{Name: fargo.MyOwn},
+		Status:         fargo.UP,
+	}
+
+	err := conn.RegisterInstance(&instance)
+	if err != nil {
+		log.Fatal("Failed to register:", err)
+	}
 	// Initialize database connection
 	database.ConnectDB()
 	defer database.CloseDB()

@@ -55,7 +55,7 @@ const server = httpolyglot.createServer(options, app);
 
 const trustProxy = !!getEnvBoolean(process.env.TRUST_PROXY);
 
-const port = process.env.PORT || 8080;
+const port = process.env.PORT || 8081;
 const host = process.env.HOST || `http://localhost:${port}`;
 
 const apiKeySecret = process.env.API_KEY_SECRET || 'mirotalkc2c_default_secret';

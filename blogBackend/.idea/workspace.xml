@@ -5,16 +5,42 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="576c0523-59ec-47db-9d2c-7def5ae241e8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/controllers/response.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/model/response.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../chat_with_tutor_back/models/message.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../authBackend/controllers/userController.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/controllers/userController.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../authBackend/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../authBackend/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../authBackend/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/main.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../authBackend/routes/authRouter.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/routes/authRouter.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../authBackend/routes/userRouter.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/routes/userRouter.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/router/router.go" beforeDir="false" afterPath="$PROJECT_DIR$/router/router.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/main.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../chat_with_tutor_back/cmd/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/../chat_with_tutor_back/cmd/main.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../chat_with_tutor_back/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/../chat_with_tutor_back/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../chat_with_tutor_back/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/../chat_with_tutor_back/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../chat_with_tutor_back/internal/ws/client.go" beforeDir="false" afterPath="$PROJECT_DIR$/../chat_with_tutor_back/internal/ws/client.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../chat_with_tutor_back/internal/ws/hub.go" beforeDir="false" afterPath="$PROJECT_DIR$/../chat_with_tutor_back/internal/ws/hub.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../chat_with_tutor_back/internal/ws/ws_handler.go" beforeDir="false" afterPath="$PROJECT_DIR$/../chat_with_tutor_back/internal/ws/ws_handler.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../chat_with_tutor_back/router/router.go" beforeDir="false" afterPath="$PROJECT_DIR$/../chat_with_tutor_back/router/router.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../student_tutor_meet/backend/server.js" beforeDir="false" afterPath="$PROJECT_DIR$/../student_tutor_meet/backend/server.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/.env" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/.env" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../user-interface/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../user-interface/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../user-interface/src/app/[id]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/[id]/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/forum-add/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/forum-add/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/blog/page.tsx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/../user-interface/src/app/forumPage/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/forumPage/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../user-interface/src/app/profile/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/profile/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/About/AboutSectionOne.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/About/AboutSectionOne.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/Blog/SingleBlog.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/Blog/SingleBlog.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/Features/SingleFeature.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/Features/SingleFeature.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/Features/featuresData.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/Features/featuresData.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/Features/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/Features/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/Header/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/Header/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/Header/menuData.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/Header/menuData.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/Hero/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/Hero/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/Pricing/PricingBox.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/Pricing/PricingBox.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/Pricing/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/Pricing/index.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,7 +54,7 @@
       </list>
     </option>
   </component>
-  <component name="GOROOT" url="file://$PROJECT_DIR$/../../../../../Program Files/Go" />
+  <component name="GOROOT" url="file://$USER_HOME$/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.0.windows-amd64" />
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
@@ -49,9 +75,10 @@
     &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.go.migrated.go.modules.settings&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.go.modules.go.list.on.any.changes.was.set&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;production1&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/louay chayeb/Desktop/CodeHive/authBackend&quot;,
+    &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;Z:/ISIL/PFA/CodeHive/blogBackend&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
