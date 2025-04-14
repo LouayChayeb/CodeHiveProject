@@ -38,6 +38,7 @@ const SingleBlog = ({ blog }: { blog: Blog }) => {
   };
 
   return (
+
     <div className="group relative overflow-hidden rounded-xl shadow-md transition-all duration-300 hover:shadow-xl dark:shadow-gray-800">
       <div className="bg-white dark:bg-gray-800">
         {/* Image Section */}
@@ -49,6 +50,7 @@ const SingleBlog = ({ blog }: { blog: Blog }) => {
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <span className="absolute right-4 top-4 z-10 inline-flex items-center justify-center rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">
+
             {tags[0]}
           </span>
         </Link>
@@ -118,7 +120,7 @@ const SingleBlog = ({ blog }: { blog: Blog }) => {
           </div>
         </div>
       </div>
-    </div>
+   
   );
 };
 
