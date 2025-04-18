@@ -19,11 +19,12 @@ func main() {
 	conn := fargo.NewConn("http://localhost:8761/eureka")
 
 	instance := fargo.Instance{
-		HostName:       "blog-microservice",
+		HostName:       "localhost",
 		App:            "blog-ms",
 		IPAddr:         "127.0.0.1",
 		Port:           8000,
-		VipAddress:     "blog-microservice",
+		PortEnabled:    true,
+		VipAddress:     "blog-ms",
 		DataCenterInfo: fargo.DataCenterInfo{Name: fargo.MyOwn},
 		Status:         fargo.UP,
 	}

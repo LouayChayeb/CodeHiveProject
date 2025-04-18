@@ -18,16 +18,22 @@ spring:
             uri: lb://blog-ms  # Refers to the 'blog-ms' service registered in Eureka
             predicates:
               - Path=/api/blog/**
+            filters:
+              - StripPrefix=1
 
           - id: chat-service
             uri: lb://chat-ms  # Refers to the 'chat-ms' service registered in Eureka
             predicates:
               - Path=/api/chat/**
+            filters:
+              - StripPrefix=1
 
           - id: payment-service
             uri: lb://payment-ms  # Refers to the 'payment-ms' service registered in Eureka
             predicates:
               - Path=/api/payment/**
+            filters:
+              - StripPrefix=1
 
 eureka:
   client:
