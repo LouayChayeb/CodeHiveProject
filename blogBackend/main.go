@@ -6,7 +6,6 @@ import (
 	"blogBackend/database"
 	"blogBackend/router"
 	"github.com/gofiber/fiber/v2"
-	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/fiber/v2/middleware/logger"
 
 	//"fmt"
@@ -19,7 +18,9 @@ func main() {
 	conn := fargo.NewConn("http://localhost:8761/eureka")
 
 	instance := fargo.Instance{
+
 		HostName:       "localhost",
+
 		App:            "blog-ms",
 		IPAddr:         "127.0.0.1",
 		Port:           8000,
@@ -40,12 +41,12 @@ func main() {
 	// Create Fiber app
 	app := fiber.New()
 	app.Use(logger.New())
-
-	app.Use(cors.New(cors.Config{
-		AllowOrigins: "*",
-		AllowMethods: "GET,POST,PUT,DELETE,OPTIONS",
-		AllowHeaders: "Content-Type, Authorization",
-	}))
+	//
+	//app.Use(cors.New(cors.Config{
+	//	AllowOrigins: "*",
+	//	AllowMethods: "GET,POST,PUT,DELETE,OPTIONS",
+	//	AllowHeaders: "Content-Type, Authorization",
+	//}))
 
 	// Health check route
 	router.SetupRouter(app)

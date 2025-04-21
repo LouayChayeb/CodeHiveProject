@@ -9,7 +9,7 @@ const app = express();
 app.use(express.json());
 
  const paymentRoutes = require('./routes/payment_routes');
-app.use('/api/payment', paymentRoutes);
+app.use('/', paymentRoutes);
 
  mongoose.connect(process.env.MONGODB_URL, {
   useNewUrlParser: true,
@@ -24,14 +24,14 @@ app.use('/api/payment', paymentRoutes);
 
   const client = new Eureka({
     instance: {
-      app: 'payment-MS', 
-      hostName: 'payment-microservice',
+      app: 'payment-ms', 
+      hostName: 'localhost',
       ipAddr: '127.0.0.1',
       port: {
         '$': 7000,
         '@enabled': true,
       },
-      vipAddress: 'payment-microservice',
+      vipAddress: 'payment-ms',
       dataCenterInfo: {
         '@class': 'com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo',
         name: 'MyOwn',

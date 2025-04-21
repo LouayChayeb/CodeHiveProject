@@ -61,7 +61,7 @@ const TutorDashboard = () => {
       try {
         setLoading(true);
         const response = await fetch(
-          `http://localhost:7000/api/payment/my-payments?tutorID=${currentTutorId}`
+          `${process.env.NEXT_PUBLIC_PAYMENT_API}?tutorID=${currentTutorId}`
         );
         if (!response.ok) throw new Error("Failed to fetch payment data");
         const data = await response.json();
@@ -86,7 +86,7 @@ const TutorDashboard = () => {
     setError(null);
     try {
       const response = await fetch(
-        `http://localhost:7000/api/payment/my-payments?tutorID=${currentTutorId}`
+        `${process.env.NEXT_PUBLIC_PAYMENT_API}?tutorID=${currentTutorId}`
       );
       const data = await response.json();
       setDashboardData(data.data);

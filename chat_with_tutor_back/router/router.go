@@ -2,9 +2,7 @@ package router
 
 import (
 	"chat_with_tutor_back/internal/ws"
-	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	"time"
 )
 
 var r *gin.Engine
@@ -12,16 +10,16 @@ var r *gin.Engine
 func InitRouter(wsHandler *ws.Handler) {
 	r = gin.Default()
 
-	r.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{"http://localhost:3000"},
-		AllowMethods:     []string{"GET", "POST"},
-		AllowHeaders:     []string{"Authorization", "Content-Type"},
-		AllowCredentials: true,
-		AllowOriginFunc: func(origin string) bool {
-			return origin == "http://localhost:3000"
-		},
-		MaxAge: 12 * time.Hour,
-	}))
+	//r.Use(cors.New(cors.Config{
+	//	AllowOrigins:     []string{"http://localhost:3000"},
+	//	AllowMethods:     []string{"GET", "POST"},
+	//	AllowHeaders:     []string{"Authorization", "Content-Type"},
+	//	AllowCredentials: true,
+	//	AllowOriginFunc: func(origin string) bool {
+	//		return origin == "http://localhost:3000"
+	//	},
+	//	MaxAge: 12 * time.Hour,
+	//}))
 
 	r.POST("/ws/createRoom", wsHandler.CreateRoom)
 	r.GET("/ws/joinRoom/:roomId", wsHandler.JoinRoom)

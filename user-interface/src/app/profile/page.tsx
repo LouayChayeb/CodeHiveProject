@@ -46,7 +46,7 @@ const ProfilePage = () => {
 
   useEffect(() => {
     if (authorID) {
-      fetch(`http://127.0.0.1:8000/blogs/author/${authorID}`)
+      fetch(`${process.env.NEXT_PUBLIC_GET_BLOGS_API}/${authorID}`)   
         .then((response) => response.json())
         .then((data) => {
           if (data.status === "success") {
@@ -69,7 +69,7 @@ const ProfilePage = () => {
     const confirmDelete = window.confirm("Are you sure you want to delete this blog?");
     if (confirmDelete) {
       try {
-        const response = await fetch(`http://127.0.0.1:8000/blogs/${blogId}`, {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_DELETE_BLOG_API}/${blogId}`, {
           method: "DELETE",
         });
         const data = await response.json();

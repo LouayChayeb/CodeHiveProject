@@ -62,7 +62,7 @@ const AddForumPage = () => {
     console.log('Request Payload:', newForum);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/blog", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_ADD_BLOG_API}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

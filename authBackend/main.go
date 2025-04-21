@@ -2,14 +2,13 @@ package main
 
 import (
 	routes "authBackend/routes"
+	"github.com/gin-contrib/cors"
+	"github.com/gin-gonic/gin"
 	"github.com/hudl/fargo"
+	"github.com/joho/godotenv"
 	"log"
 	"os"
 	"time"
-
-	"github.com/gin-contrib/cors"
-	"github.com/gin-gonic/gin"
-	"github.com/joho/godotenv"
 )
 
 func init() {
@@ -24,6 +23,7 @@ func main() {
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "9000"
+
 	}
 
 	secret := os.Getenv("SECRET_KEY")
@@ -37,6 +37,7 @@ func main() {
 		App:            "auth-ms",
 		IPAddr:         "127.0.0.1",
 		Port:           9000,
+		PortEnabled:    true,
 		VipAddress:     "auth-ms",
 		DataCenterInfo: fargo.DataCenterInfo{Name: fargo.MyOwn},
 		Status:         fargo.UP,
@@ -51,7 +52,7 @@ func main() {
 
 	// Explicit CORS settings
 	router.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{"*"}, // Allow frontend
+		AllowOrigins:     []string{"http://localhost:3000"}, // Allow frontend
 		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
 		ExposeHeaders:    []string{"Content-Length"},
