@@ -43,7 +43,7 @@ const TutorsPage = () => {
   useEffect(() => {
     const fetchTutors = async () => {
       try {
-        const response = await fetch("http://localhost:9000/users/getAllTutors");
+        const response = await fetch(process.env.NEXT_PUBLIC_GET_ALL_TUTORS_API);
         if (!response.ok) {
           throw new Error("Failed to fetch tutors");
         }

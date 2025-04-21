@@ -3,33 +3,43 @@ server:
 
 spring:
   application:
-    name: GATEAWAY-MICROSERVICE  # This stays as the name of the gateway
+    name: GATEAWAY-MICROSERVICE
 
   cloud:
     gateway:
       mvc:
         routes:
           - id: auth-service
-            uri: lb://auth-ms  # This refers to the 'auth-ms' service registered in Eureka
+            uri: lb://auth-ms
             predicates:
               - Path=/api/auth/**
+            filters:
+              - StripPrefix=2
 
           - id: blog-service
-            uri: lb://blog-ms  # Refers to the 'blog-ms' service registered in Eureka
+            uri: lb://blog-ms
             predicates:
               - Path=/api/blog/**
+            filters:
+              - StripPrefix=2
 
           - id: chat-service
-            uri: lb://chat-ms  # Refers to the 'chat-ms' service registered in Eureka
+            uri: lb://chat-ms
             predicates:
-              - Path=/api/chat/**
+              - Path=/api/chat/ws/**
+            filters:
+              - StripPrefix=2
 
           - id: payment-service
-            uri: lb://payment-ms  # Refers to the 'payment-ms' service registered in Eureka
+            uri: lb://payment-ms
             predicates:
               - Path=/api/payment/**
+            filters:
+              - StripPrefix=2
+
+
 
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka  # URL for Eureka service discovery
+      defaultZone: http://localhost:8761/eureka

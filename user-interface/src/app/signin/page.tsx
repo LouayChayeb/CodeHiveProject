@@ -20,7 +20,7 @@ const SigninPage = () => {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:9000/users/login", {
+      const res = await fetch("http://localhost:8050/api/auth/users/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -207,7 +207,7 @@ const SigninPage = () => {
                   </div>
                 </form>
                 <p className="text-center text-base font-medium text-body-color">
-                  Don’t you have an account?{" "}
+                  Don't you have an account?{" "}
                   <Link href="/signup" className="text-primary hover:underline">
                     Sign up
                   </Link>

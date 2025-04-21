@@ -17,7 +17,7 @@ export default function PaymentSuccess() {
 
     const verify = async () => {
       try {
-        const res = await fetch(`http://localhost:7000/api/payment/success?session_id=${sessionId}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_PAYMENT_SUCCESS_API}?session_id=${sessionId}`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`
           }
