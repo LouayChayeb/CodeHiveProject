@@ -75,7 +75,7 @@ const BecomeTutor = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:9000/sendRequest", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_SEND_REQUEST_API}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

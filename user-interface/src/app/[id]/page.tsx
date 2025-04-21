@@ -18,12 +18,12 @@ const BlogPostPage = () => {
 
     const fetchBlogData = async () => {
       try {
-        const blogRes = await fetch(`http://127.0.0.1:8000/blog/${id}`);
+        const blogRes = await fetch(`${process.env.NEXT_PUBLIC_GET_BLOG_API}/${id}`);
         if (!blogRes.ok) throw new Error("Failed to fetch blog post");
         const blogData = await blogRes.json();
         setBlog(blogData.blog || null);
 
-        const responseRes = await fetch(`http://127.0.0.1:8000/response/${id}`);
+        const responseRes = await fetch(`${process.env.NEXT_PUBLIC_GET_RESPONSE_API}/${id}`);
         if (!responseRes.ok) throw new Error("Failed to fetch responses");
         const responseData = await responseRes.json();
         setResponses(responseData.responses || []);
@@ -80,7 +80,7 @@ const BlogPostPage = () => {
     };
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/response/create", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_CREATE_RESPONSE_API}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newResponse),
