@@ -5,6 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="576c0523-59ec-47db-9d2c-7def5ae241e8" name="Changes" comment="">
+
       <change afterPath="$PROJECT_DIR$/../gateaway-microservice/src/main/java/web/gateaway/WebConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../authBackend/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/main.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../authBackend/routes/authRouter.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/routes/authRouter.go" afterDir="false" />
@@ -29,6 +30,7 @@
       <change beforePath="$PROJECT_DIR$/../user-interface/src/app/signin/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/signin/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../user-interface/src/app/signup/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/signup/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../user-interface/src/app/tutorDashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/tutorDashboard/page.tsx" afterDir="false" />
+
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,7 +44,7 @@
       </list>
     </option>
   </component>
-  <component name="GOROOT" url="file://$USER_HOME$/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.0.windows-amd64" />
+  <component name="GOROOT" url="file://$PROJECT_DIR$/../../../../../Program Files/Go" />
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
@@ -57,16 +59,18 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;DefaultGoTemplateProperty&quot;: &quot;Go File&quot;,
-    &quot;Go Build.go build blogBackend.executor&quot;: &quot;Debug&quot;,
+    &quot;Go Build.go build blogBackend.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.go.migrated.go.modules.settings&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.go.modules.go.list.on.any.changes.was.set&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;microservice-configuration&quot;,
+
+    &quot;git-widget-placeholder&quot;: &quot;production1&quot;,
+
     &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
     &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;Z:/ISIL/PFA/CodeHive/blogBackend&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/louay chayeb&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,

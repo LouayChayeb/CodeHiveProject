@@ -21,20 +21,25 @@ spring:
             predicates:
               - Path=/api/blog/**
             filters:
+
               - StripPrefix=2
+
 
           - id: chat-service
             uri: lb://chat-ms
             predicates:
+
               - Path=/api/chat/ws/**
             filters:
               - StripPrefix=2
+
 
           - id: payment-service
             uri: lb://payment-ms
             predicates:
               - Path=/api/payment/**
             filters:
+
               - StripPrefix=2
 
 
