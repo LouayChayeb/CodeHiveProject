@@ -12,7 +12,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/**") // Allow requests to /api/* endpoints
                 .allowedOrigins("http://localhost:3000") // Allow requests from frontend (React)
                 .allowedMethods("GET", "POST", "PUT", "DELETE","OPTIONS") // Allow these methods
-                .allowedHeaders("Content-Type, Authorization") // Allow all headers
+                .allowedHeaders("*") // Allow all headers
                 .allowCredentials(true); // Allow credentials (cookies, headers, etc.)
     }
 }

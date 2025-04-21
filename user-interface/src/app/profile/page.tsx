@@ -15,7 +15,7 @@ const ProfilePage = () => {
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (token) {
-      fetch("http://localhost:9000/users/validate-token", {
+      fetch("http://localhost:8050/api/auth/users/validate-token", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
