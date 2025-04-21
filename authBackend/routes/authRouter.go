@@ -19,6 +19,7 @@ func AuthRoutes(incomingRoutes *gin.Engine) {
 
 	incomingRoutes.POST("sendRequest", controller.SendTutorRequest())
 	incomingRoutes.DELETE("deleteRequest/:request_id", controller.DeleteTutorRequest())
+	incomingRoutes.GET("/users/:user_id", controller.GetUser())
 	incomingRoutes.GET("getAllRequests", controller.GetAllTutorRequests())
 
 	incomingRoutes.POST("users/validate-token", func(c *gin.Context) {

@@ -120,6 +120,7 @@ const SingleBlog = ({ blog }: { blog: Blog }) => {
           </div>
         </div>
       </div>
+      </div>
    
   );
 };

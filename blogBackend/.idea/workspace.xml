@@ -5,9 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="576c0523-59ec-47db-9d2c-7def5ae241e8" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../authBackend/routes/authRouter.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/routes/authRouter.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../authBackend/routes/userRouter.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/routes/userRouter.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/main.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
