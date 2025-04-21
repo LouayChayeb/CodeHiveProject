@@ -14,7 +14,7 @@ const ForumPage = () => {
   const [votes, setVotes] = useState<{ [key: string]: { upvotes: number, downvotes: number } }>({});
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/blog")
+    fetch(`${process.env.NEXT_PUBLIC_GET_ALL_BLOGS_API}`)
       .then((res) => res.json())
       .then((data) => {
         const sortedBlogs = data.blogrecords.sort(

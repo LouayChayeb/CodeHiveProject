@@ -5,9 +5,32 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="576c0523-59ec-47db-9d2c-7def5ae241e8" name="Changes" comment="">
+
+      <change afterPath="$PROJECT_DIR$/../gateaway-microservice/src/main/java/web/gateaway/WebConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../authBackend/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/main.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../authBackend/routes/authRouter.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/routes/authRouter.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../authBackend/routes/userRouter.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/routes/userRouter.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/go.mod" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/main.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../chat_with_tutor_back/cmd/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/../chat_with_tutor_back/cmd/main.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../chat_with_tutor_back/router/router.go" beforeDir="false" afterPath="$PROJECT_DIR$/../chat_with_tutor_back/router/router.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../gateaway-microservice/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../gateaway-microservice/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../gateaway-microservice/src/main/java/web/gateaway/GateawayMicroserviceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/../gateaway-microservice/src/main/java/web/gateaway/GateawayMicroserviceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../gateaway-microservice/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../gateaway-microservice/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../tutoring_payment_ms/server.js" beforeDir="false" afterPath="$PROJECT_DIR$/../tutoring_payment_ms/server.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/.env" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/[id]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/[id]/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/allchat/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/allchat/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/alltutors/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/alltutors/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/becomeTutor/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/becomeTutor/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/forum-add/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/forum-add/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/forumPage/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/forumPage/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/payment-success/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/payment-success/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/profile/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/profile/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/signin/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/signin/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/signup/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/signup/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/tutorDashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/tutorDashboard/page.tsx" afterDir="false" />
+
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,7 +65,9 @@
     &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.go.migrated.go.modules.settings&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.go.modules.go.list.on.any.changes.was.set&quot;: &quot;true&quot;,
+
     &quot;git-widget-placeholder&quot;: &quot;production1&quot;,
+
     &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
     &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/louay chayeb&quot;,
