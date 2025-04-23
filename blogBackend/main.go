@@ -18,7 +18,9 @@ func main() {
 	conn := fargo.NewConn("http://localhost:8761/eureka")
 
 	instance := fargo.Instance{
-		HostName:       "localhost", // Change this
+
+		HostName:       "localhost",
+
 		App:            "blog-ms",
 		IPAddr:         "127.0.0.1",
 		Port:           8000,
