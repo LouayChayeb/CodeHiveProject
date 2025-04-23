@@ -324,3 +324,27 @@ func GetAllTutors() gin.HandlerFunc {
 		c.JSON(http.StatusOK, gin.H{"tutors": tutors})
 	}
 }
+func GetUserDetailByName() gin.HandlerFunc {
+	return func(c *gin.Context) {
+
+		firstName := c.DefaultQuery("firstname", "")
+		lastName := c.DefaultQuery("lastname", "")
+
+		if firstName == "" || lastName == "" {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Both first_name and last_name are required"})
+			return
+		}
+
+		var ctx, cancel = context.WithTimeout(context.Background(), 100*time.Second)
+		defer cancel()
+		var user models.User
+
+		err := userCollection.FindOne(ctx, bson.M{"firstname": firstName, "lastname": lastName}).Decode(&user)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			return
+		}
+
+		c.JSON(http.StatusOK, user)
+	}
+}

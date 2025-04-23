@@ -16,11 +16,11 @@ const AddForumPage = () => {
 
     if (token) {
       // Validate token using the API
-      fetch("http://localhost:9000/users/validate-token", {
+      fetch("http://localhost:8050/api/auth/users/validate-token", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `${token}`,
+          "Authorization": token,
         },
       })
         .then((response) => response.json())

@@ -5,7 +5,7 @@ const mongoose = require('mongoose');
 const { Eureka } = require('eureka-js-client');
 const app = express();
 
- app.use(cors());
+
 app.use(express.json());
 
  const paymentRoutes = require('./routes/payment_routes');

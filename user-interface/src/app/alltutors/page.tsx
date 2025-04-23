@@ -1,34 +1,3 @@
-/**
- * TutorsPage Component
- * 
- * This page displays a list of all tutors available in the system. It fetches tutor data from the backend
- * and presents it in a grid layout using the SingleBlog component for each tutor card.
- * 
- * Features:
- * - Fetches tutor data from the backend API
- * - Displays loading spinner while data is being fetched
- * - Shows error message if data fetch fails
- * - Renders tutor cards in a responsive grid layout
- * - Each tutor card displays:
- *   - Tutor's name
- *   - Profile image
- *   - Skills/expertise
- *   - Availability status
- * 
- * API Endpoint:
- * - GET http://localhost:9000/users/getAllTutors
- * 
- * Dependencies:
- * - SingleBlog: Component used to display individual tutor cards
- * - Breadcrumb: Navigation component showing current page location
- * 
- * State Management:
- * - tutors: Array of tutor objects
- * - loading: Boolean indicating data fetch status
- * - error: Error message if fetch fails
- * 
- * @returns {JSX.Element} The TutorsPage component
- */
 
 "use client";
 import { useEffect, useState } from "react";
