@@ -29,7 +29,8 @@ spring:
             uri: lb://chat-ms
             predicates:
 
-              - Path=/api/chat/ws/**
+              - Path=/api/chat/**
+
             filters:
               - StripPrefix=2
 

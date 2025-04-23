@@ -15,7 +15,7 @@ const SingleBlog = ({ blog }: { blog: Blog }) => {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/ws/createRoom?firstname=${firstName}&lastname=${lastName}`,
+        `http://localhost:8050/api/chat/ws/createRoom?firstname=${firstName}&lastname=${lastName}`,
         {
           method: "POST",
           headers: {

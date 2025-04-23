@@ -15,7 +15,7 @@ func SetupRouter(app *fiber.App) {
 	app.Put("/blog", controllers.BlogUpdate)
 	app.Delete("/blogs/:id", controllers.BlogDelete)
 	app.Get("/blog/:id", controllers.BlogGetOne)
-	app.Get("/blogs/author/:author_id", controllers.BlogGetByAuthorID)
+	app.Get("/author/:author_id", controllers.BlogGetByAuthorID)
 
 	// Response routes
 	responseGroup := app.Group("/response")

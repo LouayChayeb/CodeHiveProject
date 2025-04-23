@@ -93,7 +93,7 @@ const AllChats = () => {
       const successUrl = `${window.location.origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`;
       const cancelUrl = `${window.location.origin}/allchat`;
 
-      const response = await fetch(`${process.env.NEXT_PUBLIC_PAYMENT_SUCCESS_API}`, {
+      const response = await fetch("http://localhost:8050/api/payment/create-payment-session", {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

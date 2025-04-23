@@ -21,7 +21,7 @@ const BecomeTutor = () => {
       return;
     }
 
-    fetch("http://localhost:9000/users/validate-token", {
+    fetch("http://localhost:8050/api/auth/users/validate-token", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
