@@ -15,7 +15,7 @@ const ProfilePage = () => {
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (token) {
-      fetch("http://localhost:9000/users/validate-token", {
+      fetch("http://localhost:8050/api/auth/users/validate-token", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -46,7 +46,7 @@ const ProfilePage = () => {
 
   useEffect(() => {
     if (authorID) {
-      fetch(`${process.env.NEXT_PUBLIC_GET_BLOGS_API}/${authorID}`)   
+      fetch(`http://localhost:8050/api/blog/author/${authorID}`)   
         .then((response) => response.json())
         .then((data) => {
           if (data.status === "success") {

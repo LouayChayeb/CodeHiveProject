@@ -18,12 +18,12 @@ const BlogPostPage = () => {
 
     const fetchBlogData = async () => {
       try {
-        const blogRes = await fetch(`${process.env.NEXT_PUBLIC_GET_BLOG_API}/${id}`);
+        const blogRes = await fetch(`http://localhost:8050/api/blog/blog/${id}`);
         if (!blogRes.ok) throw new Error("Failed to fetch blog post");
         const blogData = await blogRes.json();
         setBlog(blogData.blog || null);
-
-        const responseRes = await fetch(`${process.env.NEXT_PUBLIC_GET_RESPONSE_API}/${id}`);
+    
+        const responseRes = await fetch(`http://localhost:8050/api/blog/response/${id}`);
         if (!responseRes.ok) throw new Error("Failed to fetch responses");
         const responseData = await responseRes.json();
         setResponses(responseData.responses || []);
@@ -33,7 +33,6 @@ const BlogPostPage = () => {
         setLoading(false);
       }
     };
-
     fetchBlogData();
   }, [id]);
 
@@ -41,11 +40,11 @@ const BlogPostPage = () => {
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (token) {
-      fetch("http://localhost:9000/users/validate-token", {
+      fetch("http://localhost:8050/api/auth/users/validate-token", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `${token}`,
+          Authorization: token,
         },
       })
         .then((response) => response.json())

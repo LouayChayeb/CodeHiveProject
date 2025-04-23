@@ -21,7 +21,7 @@ func GetUserDetailsFromAuthService(firstName, lastName, token string) (*UserDeta
 	}
 
 	// Build the URL with query parameters
-	url := fmt.Sprintf("http://localhost:9000/username?firstname=%s&lastname=%s",
+	url := fmt.Sprintf("http://localhost:9000/users/username?firstname=%s&lastname=%s",
 		url.QueryEscape(firstName),
 		url.QueryEscape(lastName))
 
