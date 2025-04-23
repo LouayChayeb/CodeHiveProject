@@ -9,6 +9,7 @@ func UserRoutes(incomingRoute *gin.Engine) {
 	incomingRoute.Use(middleware.Authenticate())
 
 	//incomingRoute.GET("/users/:user_id", controller.GetUser())
+
 	//incomingRoute.GET("/users/getAllTutors", controller.GetAllTutors())
 
 }

@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  registry:
+    build: ./registry-microservice
+    ports:
+      - "8761:8761"
+
+  auth:
+    build: ./authBackend
+    ports:
+      - "9000:9000"
+    depends_on:
+      - registry
+
+  blog:
+    build: ./blogBackend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - registry
+
+  chat:
+    build: ./chat_with_tutor_back
+    ports:
+      - "8080:8080"
+    depends_on:
+      - registry
+
+  payment:
+    build: ./tutoring_payment_ms
+    ports:
+      - "7000:7000"
+    depends_on:
+      - registry
+
+  gateway:
+    build: ./gateway_microservice
+    ports:
+      - "8050:8050"
+    depends_on:
+      - auth
+      - blog
+      - chat
+      - payment
