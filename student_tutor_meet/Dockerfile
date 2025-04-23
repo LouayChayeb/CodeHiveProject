@@ -8,6 +8,12 @@ WORKDIR /src
 COPY package.json .
 COPY .env.template ./.env
 
+
+
+EXPOSE 7000
+
+
+
 # Install necessary system packages and dependencies
 RUN apk add --no-cache \
     bash \
