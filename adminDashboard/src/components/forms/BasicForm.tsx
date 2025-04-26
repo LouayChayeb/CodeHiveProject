@@ -10,7 +10,7 @@ const TutorRequestsPage = () => {
   // Fetch tutor requests from the API
   const fetchRequests = async () => {
     try {
-      const res = await fetch("http://localhost:9000/getAllRequests");
+      const res = await fetch("http://localhost:8050/api/auth/getAllRequests");
       const data = await res.json();
       setRequests(data || []); // Ensure we default to an empty array if data is null or undefined
     } catch (error) {
@@ -30,7 +30,7 @@ const TutorRequestsPage = () => {
   const handleAccept = async (user_id: string, requestId: string) => {
     setActionLoading(user_id);
     try {
-      const res = await fetch(`http://localhost:9000/users/updateToTutor/${user_id}`, {
+      const res = await fetch(`http://localhost:8050/api/auth/users/updateToTutor/${user_id}`, {
         method: "PUT",
       });
       const data = await res.json();
@@ -54,7 +54,7 @@ const TutorRequestsPage = () => {
   const handleDecline = async (requestId: string) => {
     setActionLoading(requestId);
     try {
-      const res = await fetch(`http://localhost:9000/deleteRequest/${requestId}`, {
+      const res = await fetch(`http://localhost:8050/api/auth/deleteRequest/${requestId}`, {
         method: "DELETE",
       });
       const data = await res.json();
@@ -74,7 +74,7 @@ const TutorRequestsPage = () => {
   // Handle deletion of a request
   const handleDelete = async (requestId: string) => {
     try {
-      const res = await fetch(`http://localhost:9000/deleteRequest/${requestId}`, {
+      const res = await fetch(`http://localhost:8050/deleteRequest/${requestId}`, {
         method: "DELETE",
       });
       const data = await res.json();

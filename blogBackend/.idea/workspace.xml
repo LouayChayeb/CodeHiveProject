@@ -5,30 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="576c0523-59ec-47db-9d2c-7def5ae241e8" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../authBackend/controllers/userController.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/controllers/userController.go" afterDir="false" />
-
-
-      <change afterPath="$PROJECT_DIR$/../gateaway-microservice/src/main/java/web/gateaway/WebConfig.java" afterDir="false" />
-
-      <change beforePath="$PROJECT_DIR$/../authBackend/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/main.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../authBackend/routes/authRouter.go" beforeDir="false" afterPath="$PROJECT_DIR$/../authBackend/routes/authRouter.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/router/router.go" beforeDir="false" afterPath="$PROJECT_DIR$/router/router.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../chat_with_tutor_back/utils/getuser.go" beforeDir="false" afterPath="$PROJECT_DIR$/../chat_with_tutor_back/utils/getuser.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../gateaway-microservice/src/main/java/web/gateaway/WebConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../gateaway-microservice/src/main/java/web/gateaway/WebConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../gateaway-microservice/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../gateaway-microservice/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../tutoring_payment_ms/server.js" beforeDir="false" afterPath="$PROJECT_DIR$/../tutoring_payment_ms/server.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../user-interface/.env" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/.env" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/[id]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/[id]/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/allchat/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/allchat/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/alltutors/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/alltutors/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/becomeTutor/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/becomeTutor/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/forum-add/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/forum-add/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../user-interface/src/app/profile/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/app/profile/page.tsx" afterDir="false" />
-
-      <change beforePath="$PROJECT_DIR$/../user-interface/src/components/Blog/SingleBlog.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../user-interface/src/components/Blog/SingleBlog.tsx" afterDir="false" />
-
-
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,27 +31,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultGoTemplateProperty&quot;: &quot;Go File&quot;,
-    &quot;Go Build.go build blogBackend.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.go.migrated.go.modules.settings&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.go.modules.go.list.on.any.changes.was.set&quot;: &quot;true&quot;,
-
-    &quot;git-widget-placeholder&quot;: &quot;production1&quot;,
-
-    &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
-    &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/louay chayeb&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/louay chayeb/Desktop/CodeHive/blogBackend/main.go&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultGoTemplateProperty": "Go File",
+    "Go Build.go build blogBackend.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.go.formatter.settings.were.checked": "true",
+    "RunOnceActivity.go.migrated.go.modules.settings": "true",
+    "RunOnceActivity.go.modules.go.list.on.any.changes.was.set": "true",
+    "git-widget-placeholder": "main",
+    "go.import.settings.migrated": "true",
+    "go.sdk.automatically.set": "true",
+    "last_opened_file_path": "C:/Users/louay chayeb",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/louay chayeb/Desktop/CodeHive/blogBackend/main.go"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\louay chayeb\Desktop\CodeHive\blogBackend" />

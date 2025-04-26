@@ -9,7 +9,7 @@ const UserTable = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await fetch("http://localhost:9000/users");
+        const response = await fetch("http://localhost:8050/api/auth/users");
         const data = await response.json();
         setUsers(data.user_items);
       } catch (error) {

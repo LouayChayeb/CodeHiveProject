@@ -10,7 +10,7 @@ const AuthLogin = () => {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:9000/users/adminlogin", {
+      const res = await axios.post("http://localhost:8050/api/auth/users/adminlogin", {
         email,
         password,
       });
