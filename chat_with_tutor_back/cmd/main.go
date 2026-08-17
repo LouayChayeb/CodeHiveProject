@@ -23,7 +23,7 @@ func main() {
 		HostName:       "localhost",
 		App:            "chat-ms",
 		IPAddr:         "127.0.0.1",
-		Port:           8080,
+		Port:           8090,
 		PortEnabled:    true,
 		VipAddress:     "chat-ms",
 		DataCenterInfo: fargo.DataCenterInfo{Name: fargo.MyOwn},
@@ -41,5 +41,5 @@ func main() {
 	go hub.Run()
 
 	router.InitRouter(wsHandler)
-	router.Start("0.0.0.0:8080")
+	router.Start("0.0.0.0:8090")
 }

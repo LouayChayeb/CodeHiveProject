@@ -17,7 +17,7 @@ const TutorsPage = () => {
           throw new Error("Failed to fetch tutors");
         }
         const data = await response.json();
-        setTutors(data.tutors);
+        setTutors(data.tutors || []);
       } catch (err) {
         setError(err.message);
       } finally {

@@ -30,17 +30,17 @@ const ProfilePage = () => {
             setAuthorID(UserType);
           } else {
             alert("Invalid token");
-            router.push("/login"); // Redirect to login if token is invalid
+            router.push("/signin"); // Redirect to login if token is invalid
           }
         })
         .catch((error) => {
           console.error("Error validating token:", error);
           alert("Error validating token");
-          router.push("/login");
+          router.push("/signin");
         });
     } else {
       alert("No token found");
-      router.push("/login");
+      router.push("/signin");
     }
   }, [router]);
 

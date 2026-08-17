@@ -1,9 +1,20 @@
 "use client";
 
 import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 const NewsLatterBox = () => {
   const { theme } = useTheme();
+
+  // The theme is only known on the client, so defer theme-dependent colors
+  // until after mount to keep the first client render identical to the SSR
+  // output (otherwise hydration mismatches on these gradient stops).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isLight = mounted && theme === "light";
 
   return (
     <div className="relative z-10 rounded-sm bg-white p-8 shadow-three dark:bg-gray-dark sm:p-11 lg:p-8 xl:p-11">
@@ -61,12 +72,12 @@ const NewsLatterBox = () => {
                 gradientUnits="userSpaceOnUse"
               >
                 <stop
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                   stopOpacity="0.62"
                 />
                 <stop
                   offset="1"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                   stopOpacity="0"
                 />
               </linearGradient>
@@ -97,12 +108,12 @@ const NewsLatterBox = () => {
                 gradientUnits="userSpaceOnUse"
               >
                 <stop
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                   stopOpacity="0.62"
                 />
                 <stop
                   offset="1"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                   stopOpacity="0"
                 />
               </linearGradient>
@@ -133,12 +144,12 @@ const NewsLatterBox = () => {
                 gradientUnits="userSpaceOnUse"
               >
                 <stop
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                   stopOpacity="0.62"
                 />
                 <stop
                   offset="1"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                   stopOpacity="0"
                 />
               </linearGradient>
@@ -187,11 +198,11 @@ const NewsLatterBox = () => {
               >
                 <stop
                   offset="0.328125"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                 />
                 <stop
                   offset="1"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                   stopOpacity="0"
                 />
               </linearGradient>
@@ -205,11 +216,11 @@ const NewsLatterBox = () => {
               >
                 <stop
                   offset="0.328125"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                 />
                 <stop
                   offset="1"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                   stopOpacity="0"
                 />
               </linearGradient>
@@ -223,11 +234,11 @@ const NewsLatterBox = () => {
               >
                 <stop
                   offset="0.328125"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                 />
                 <stop
                   offset="1"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                   stopOpacity="0"
                 />
               </linearGradient>
@@ -241,11 +252,11 @@ const NewsLatterBox = () => {
               >
                 <stop
                   offset="0.328125"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                 />
                 <stop
                   offset="1"
-                  stopColor={theme === "light" ? "#4A6CF7" : "#fff"}
+                  stopColor={isLight ? "#4A6CF7" : "#fff"}
                   stopOpacity="0"
                 />
               </linearGradient>
