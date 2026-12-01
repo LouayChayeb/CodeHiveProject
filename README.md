@@ -11,6 +11,8 @@ Built as a university team project with a **microservices architecture**: four b
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Stripe](https://img.shields.io/badge/Stripe-Checkout-635BFF?logo=stripe&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![AWS EC2](https://img.shields.io/badge/AWS-EC2-FF9900?logo=amazonwebservices&logoColor=white)
 
 ---
 
@@ -174,6 +176,29 @@ The web app's API addresses are all in `user-interface/.env` and point at `local
 
 ---
 
+## Deployment on AWS EC2
+
+In April 2025 we containerized the platform and ran it on an **AWS EC2** instance:
+
+1. **Containerize.** Each backend service got its own Dockerfile: multi-stage `golang:1.20-alpine` builds for the Go services, and `eclipse-temurin:17` images for the Spring gateway and registry. A `docker-compose.yml` describes the whole stack.
+2. **Build the images** with Docker.
+3. **Run them on EC2.** From a terminal on the EC2 instance, we downloaded the images and started the containers there.
+
+The deployment was done by hand from the instance's terminal, so no deployment scripts are in this repo, and the instance is no longer running. To build the images yourself:
+
+```bash
+# Go services: the Dockerfile compiles the code
+docker build -t codehive-auth ./authBackend
+docker build -t codehive-blog ./blogBackend
+docker build -t codehive-chat ./chat_with_tutor_back
+
+# Spring services: package the jar first, the Dockerfile copies target/*.jar
+(cd registry-microservice && ./mvnw -q package -DskipTests) && docker build -t codehive-registry ./registry-microservice
+(cd gateaway-microservice && ./mvnw -q package -DskipTests) && docker build -t codehive-gateway ./gateaway-microservice
+```
+
+---
+
 ## Project structure
 
 ```
@@ -187,7 +212,7 @@ CodeHive/
 ├── user-interface/          # main web app (Next.js)
 ├── adminDashboard/          # admin web app (React + Vite)
 ├── student_tutor_meet/      # video calls (MiroTalk C2C)
-├── docker-compose.yml       # first draft, see "Known limitations"
+├── docker-compose.yml       # stack used for the EC2 deployment, see "Known limitations"
 └── .github/workflows/       # SonarCloud analysis on every push
 ```
 
@@ -206,7 +231,7 @@ CodeHive/
 
 ## Known limitations
 
-- **`docker-compose.yml` is a first draft and does not run as-is.** It points at `./gateway_microservice` (the folder is `gateaway-microservice`) and maps the chat service to 8080 (it listens on 8090). The services also register with Eureka at `localhost:8761`, which does not resolve inside containers. Use the local steps above.
+- **`docker-compose.yml` no longer runs as-is**, because the code moved on after the April 2025 deployment. The payment service has no Dockerfile yet. The compose file points at `./gateway_microservice` (the folder is `gateaway-microservice`) and maps the chat service to 8080 (it listens on 8090). The services also register with Eureka at `localhost:8761`, which does not resolve inside containers. Use the local steps above.
 - **No automated tests yet.** The CI workflow runs SonarCloud analysis only.
 - The session price is fixed in code (EUR 25 in `tutoring_payment_ms`).
 - The chat WebSocket goes straight to `chat-ms` instead of through the gateway.
