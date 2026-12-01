@@ -1,1 +1,4 @@
 tutoring_payment_ms/.env
+authBackend/.env
+blogBackend/.env
+chat_with_tutor_back/.env
